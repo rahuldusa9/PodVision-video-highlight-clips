@@ -1,0 +1,18 @@
+{
+  "num_meetings_evaluated": 1,
+  "avg_ari": 0.2672,
+  "avg_nmi": 0.2963,
+  "avg_turn_change_f1": 0.6298,
+  "meetings": [
+    {
+      "meeting_id": "EN2002a",
+      "num_utterances": 150,
+      "true_num_speakers": 4,
+      "pred_num_speakers": 2,
+      "ari": 0.2672,
+      "nmi": 0.2963,
+      "turn_change_f1": 0.6298,
+      "latency_sec": 2.267
+    }
+  ]
+}

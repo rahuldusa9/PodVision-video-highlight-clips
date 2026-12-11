@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "podcasthighlighter"
+version = "0.1.0"
+description = "Podcast Intelligence & Automated Highlight Extraction Engine"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0,<2.0",
+    "pandas>=2.2.0",
+    "scipy>=1.11.0",
+    "scikit-learn>=1.5.0",
+    "xgboost>=2.1.0",
+    "lightgbm>=4.5.0",
+    "torch>=2.4.0",
+    "librosa>=0.10.2",
+    "soundfile>=0.12.1",
+    "transformers>=4.45.0",
+    "sentence-transformers>=3.0.0",
+    "datasets>=2.20.0",
+    "huggingface_hub>=0.25.0",
+    "faster-whisper>=1.0.3",
+    "jiwer>=3.0.4",
+    "h5py>=3.11.0",
+    "pyarrow>=16.0.0",
+    "mlflow>=2.16.0",
+    "pyyaml>=6.0.1",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "pymongo>=4.8.0",
+    "opencv-python>=4.10.0",
+    "mediapipe>=0.10.14",
+    "yt-dlp>=2024.8.0",
+    "tqdm>=4.66.0",
+    "rank-bm25>=0.2.2",
+    "langdetect>=1.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["ml*", "engine*", "backend*"]
+
+[tool.pytest.ini_options]
+testpaths = ["ml/tests", "engine/tests", "backend/tests"]
+pythonpath = ["."]

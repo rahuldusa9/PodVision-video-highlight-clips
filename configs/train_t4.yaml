@@ -1,0 +1,55 @@
+# Optional Kaggle T4 GPU Configuration (16 GB VRAM)
+
+runtime:
+  device: "cuda"
+  num_workers: 2
+  random_seed: 42
+  mixed_precision: true
+
+experiment:
+  mlflow_tracking_uri: "sqlite:///mlruns/mlflow.db"
+  experiment_name: "podcast-highlight-t4"
+  k_values: [3, 5, 10]
+  highlight_threshold: 0.5
+  max_n_gt: 20
+
+data_sampling:
+  max_episodes_train: null
+  max_episodes_val: null
+  max_episodes_test: null
+  chunk_size: 1000
+
+models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 1500
+    class_weight: "balanced"
+  random_forest:
+    n_estimators: 500
+    max_depth: 20
+    min_samples_leaf: 4
+    class_weight: "balanced_subsample"
+    n_jobs: -1
+  xgboost:
+    n_estimators: 800
+    max_depth: 7
+    learning_rate: 0.03
+    subsample: 0.85
+    colsample_bytree: 0.8
+    tree_method: "hist"
+    device: "cuda"
+  lightgbm:
+    n_estimators: 800
+    num_leaves: 63
+    learning_rate: 0.03
+    subsample: 0.85
+    colsample_bytree: 0.8
+    n_jobs: -1
+  fusion_net:
+    hidden_dim: 384
+    dropout: 0.3
+    lr: 0.0008
+    weight_decay: 0.0001
+    batch_size: 512
+    epochs: 35
+    patience: 7

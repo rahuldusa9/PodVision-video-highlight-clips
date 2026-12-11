@@ -1,0 +1,30 @@
+# Feature Extraction Configuration (Parity between training & live inference)
+
+text:
+  tfidf_max_features: 512
+  tfidf_svd_components: 64
+  multilingual_encoder: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  embedding_dim: 384
+  batch_size_cpu: 32
+  batch_size_gpu: 128
+
+audio:
+  sample_rate: 16000
+  n_mfcc: 13
+  hop_length: 512
+  fmin_hz: 65.0
+  fmax_hz: 500.0
+  silence_top_db: 30
+  hubert_model: "facebook/hubert-base-ls960"
+  extract_hubert_on_cpu: false  # Optional on CPU; enabled on Kaggle T4
+
+emotion:
+  use_meld_auxiliary: true
+  artifact_dir: "artifacts/meld_emotion"
+
+asr:
+  cpu_model: "small"
+  cpu_compute_type: "int8"
+  gpu_model: "large-v3-turbo"
+  gpu_compute_type: "float16"
+  supported_languages: ["en", "hi", "te"]

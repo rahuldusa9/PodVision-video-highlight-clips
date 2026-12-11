@@ -1,0 +1,14 @@
+{
+  "best_emotion_C": 0.1,
+  "best_sentiment_C": 0.1,
+  "dev_emotion_macro_f1": 0.3624,
+  "dev_sentiment_macro_f1": 0.6089,
+  "test_emotion_accuracy": 0.4697,
+  "test_emotion_macro_f1": 0.3624,
+  "test_emotion_weighted_f1": 0.5102,
+  "test_sentiment_accuracy": 0.6517,
+  "test_sentiment_macro_f1": 0.626,
+  "test_sentiment_weighted_f1": 0.6547,
+  "train_seconds": 233.26,
+  "artifact_path": "C:\\Users\\rahul\\Desktop\\desktopres\\projects\\podcasthighlighter\\artifacts\\meld_emotion\\emotion_model.joblib"
+}

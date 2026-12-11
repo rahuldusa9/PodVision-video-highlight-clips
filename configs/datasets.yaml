@@ -1,0 +1,77 @@
+# Dataset Registry & Strict Separation Config
+# Each dataset has an independent pipeline and is never blindly merged.
+
+cache_dir: "data/raw"
+interim_dir: "data/interim"
+processed_dir: "data/processed"
+
+datasets:
+  rhapsody:
+    hf_id: "yhpark/rhapsody"
+    gated: true
+    license_code: "Apache-2.0"
+    license_data: "HF gated terms (unspecified in cardData)"
+    role: "primary_podcast_highlight"
+    splits: ["train", "val", "test"]
+    max_n_gt: 20
+    gt_threshold: 0.5
+    apply_intro_bias_fix: true  # graph[0] = graph[1] per official utils.py
+    streaming: true
+
+  mrhisum:
+    hf_id: "hminjeong/TripleSumm-Mr.HiSum"
+    gated: false
+    license: "CC-BY-4.0"
+    role: "open_cross_domain_highlight"
+    files:
+      metadata: "mrhisum_metadata.csv"
+      splits: "mrhisum_split.json"
+      gt: "mrhisum_gt.h5"
+      feat_audio_ast: "mrhisum_feat_audio_ast.h5"
+      feat_text_roberta: "mrhisum_feat_text_roberta.h5"
+      feat_visual_inceptionv3: "mrhisum_feat_visual_inceptionv3.h5"
+    segment_seconds: 15
+    highlight_top_pct: 0.15
+
+  youtube_podcast_emotion:
+    hf_id: "anshulraj10/youtube-podcast-data"
+    gated: false
+    license: "MIT"
+    role: "exploratory_emotion_dynamics"
+
+  meld:
+    hf_id_raw: "declare-lab/MELD"
+    hf_id_audio: "ajyy/MELD_audio"
+    gated: false
+    license: "GPL-3.0"
+    role: "auxiliary_emotion_feature_extractor"
+    splits: ["train", "dev", "test"]
+    emotions: ["neutral", "joy", "surprise", "anger", "sadness", "disgust", "fear"]
+    sentiments: ["neutral", "positive", "negative"]
+
+  fleurs:
+    hf_id: "google/fleurs"
+    gated: false
+    license: "CC-BY-4.0"
+    role: "multilingual_asr_benchmark"
+    languages:
+      en: "en_us"
+      hi: "hi_in"
+      te: "te_in"
+    splits: ["train", "validation", "test"]
+
+  ami:
+    hf_id: "edinburghcstr/ami"
+    hf_diarization_id: "diarizers-community/ami"
+    gated: false
+    license: "CC-BY-4.0"
+    role: "speaker_turn_diarization_validation"
+    config: "ihm"
+    splits: ["train", "validation", "test"]
+
+  indicvoices:
+    hf_id: "ai4bharat/IndicVoices"
+    gated: true
+    license: "CC-BY-4.0"
+    role: "indic_spontaneous_asr_eval"
+    languages: ["hindi", "telugu"]

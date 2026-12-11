@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Data, cached datasets, models & artifacts (never commit large binaries)
+data/raw/
+data/interim/
+data/processed/
+data/jobs/
+artifacts/
+mlruns/
+mlartifacts/
+*.mp4
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.h5
+*.parquet
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Environment
+.env
+.env.local

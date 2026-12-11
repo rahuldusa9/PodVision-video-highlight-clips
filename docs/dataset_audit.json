@@ -1,0 +1,180 @@
+[
+  {
+    "name": "mrhisum",
+    "hf_id": "hminjeong/TripleSumm-Mr.HiSum",
+    "role": "open_cross_domain_highlight",
+    "gated": false,
+    "accessible_without_token": true,
+    "license_info": "CC-BY-4.0",
+    "splits_checked": [
+      "train_keys",
+      "val_keys",
+      "test_keys"
+    ],
+    "sample_count": 30452,
+    "schema_columns": [
+      "video_id",
+      "youtube_id",
+      "duration",
+      "views",
+      "labels"
+    ],
+    "notes": "Split counts: train_keys=26639, val_keys=1904, test_keys=1909; sampled 2785 segments (17.5% highlight) from 200 GT videos."
+  },
+  {
+    "name": "meld",
+    "hf_id": "ajyy/MELD_audio",
+    "role": "auxiliary_emotion_feature_extractor",
+    "gated": false,
+    "accessible_without_token": true,
+    "license_info": "GPL-3.0",
+    "splits_checked": [
+      "train",
+      "dev",
+      "test"
+    ],
+    "sample_count": 13708,
+    "schema_columns": [
+      "Sr No.",
+      "Utterance",
+      "Speaker",
+      "Emotion",
+      "Sentiment",
+      "Dialogue_ID",
+      "Utterance_ID",
+      "Season",
+      "Episode",
+      "StartTime",
+      "EndTime"
+    ],
+    "notes": "Rows per split: train=9989, dev=1109, test=2610"
+  },
+  {
+    "name": "fleurs",
+    "hf_id": "google/fleurs",
+    "role": "multilingual_asr_benchmark",
+    "gated": false,
+    "accessible_without_token": true,
+    "license_info": "CC-BY-4.0",
+    "splits_checked": [
+      "test"
+    ],
+    "sample_count": 1537,
+    "schema_columns": [
+      "id",
+      "file_name",
+      "raw_transcription",
+      "transcription",
+      "phonemes",
+      "num_samples",
+      "gender"
+    ],
+    "notes": "Test split utterances: en(en_us)=647, hi(hi_in)=418, te(te_in)=472"
+  },
+  {
+    "name": "ami",
+    "hf_id": "edinburghcstr/ami",
+    "role": "speaker_turn_diarization_validation",
+    "gated": false,
+    "accessible_without_token": true,
+    "license_info": "CC-BY-4.0",
+    "splits_checked": [
+      "train",
+      "validation",
+      "test"
+    ],
+    "sample_count": 90,
+    "schema_columns": [
+      "meeting_id",
+      "audio_id",
+      "text",
+      "audio",
+      "begin_time",
+      "end_time",
+      "microphone_id",
+      "speaker_id"
+    ],
+    "notes": "Streamed meeting_ids verified disjoint across train/validation/test sample."
+  },
+  {
+    "name": "yt_podcast_emo",
+    "hf_id": "anshulraj10/youtube-podcast-data",
+    "role": "exploratory_emotion_dynamics",
+    "gated": false,
+    "accessible_without_token": true,
+    "license_info": "MIT",
+    "splits_checked": [
+      "processed/emotion_change_points.csv"
+    ],
+    "sample_count": 25992,
+    "schema_columns": [
+      "video_id",
+      "change_points"
+    ],
+    "notes": "MIT-licensed podcast emotion change-points (1.2 MB; full dataset.csv is 1.49 GB)."
+  },
+  {
+    "name": "rhapsody",
+    "hf_id": "yhpark/rhapsody",
+    "role": "primary_podcast_highlight",
+    "gated": true,
+    "accessible_without_token": true,
+    "license_info": "HF gated terms (unspecified in cardData)",
+    "splits_checked": [
+      "train",
+      "val",
+      "test"
+    ],
+    "sample_count": 0,
+    "schema_columns": [
+      "vid",
+      "cid",
+      "plid",
+      "gt",
+      "title",
+      "metadata",
+      "dva",
+      "hubert",
+      "segment_summaries",
+      "entire_summary",
+      "transcript"
+    ],
+    "notes": "Authenticated access verified via streaming across train/val/test."
+  },
+  {
+    "name": "indicvoices",
+    "hf_id": "ai4bharat/IndicVoices",
+    "role": "indic_spontaneous_asr_eval",
+    "gated": true,
+    "accessible_without_token": true,
+    "license_info": "CC-BY-4.0",
+    "splits_checked": [
+      "valid"
+    ],
+    "sample_count": 0,
+    "schema_columns": [
+      "audio_filepath",
+      "text",
+      "duration",
+      "lang",
+      "samples",
+      "verbatim",
+      "normalized",
+      "speaker_id",
+      "scenario",
+      "task_name",
+      "gender",
+      "age_group",
+      "job_type",
+      "qualification",
+      "area",
+      "district",
+      "state",
+      "occupation",
+      "verification_report",
+      "unsanitized_verbatim",
+      "unsanitized_normalized"
+    ],
+    "notes": "Authenticated streaming verified (sample lang=hi)."
+  }
+]

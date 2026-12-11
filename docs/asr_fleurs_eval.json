@@ -1,0 +1,56 @@
+{
+  "model_size": "small",
+  "compute_type": "int8",
+  "device": "cpu",
+  "per_language": [
+    {
+      "language": "en",
+      "fleurs_config": "en_us",
+      "num_samples": 8,
+      "wer": 0.0769,
+      "cer": 0.0262,
+      "lid_accuracy": 1.0,
+      "audio_seconds": 70.04,
+      "inference_seconds": 21.66,
+      "rtf": 0.3093
+    },
+    {
+      "language": "hi",
+      "fleurs_config": "hi_in",
+      "num_samples": 8,
+      "wer": 0.5481,
+      "cer": 0.1942,
+      "lid_accuracy": 1.0,
+      "audio_seconds": 92.16,
+      "inference_seconds": 88.25,
+      "rtf": 0.9576
+    },
+    {
+      "language": "te",
+      "fleurs_config": "te_in",
+      "num_samples": 8,
+      "wer": 1.0435,
+      "cer": 0.8997,
+      "lid_accuracy": 1.0,
+      "audio_seconds": 69.78,
+      "inference_seconds": 371.51,
+      "rtf": 5.324
+    }
+  ],
+  "synthetic_codeswitch": [
+    {
+      "pair": "hi+en",
+      "num_pairs": 5,
+      "wer": 0.9075,
+      "cer": 0.7506,
+      "codeswitch_detection_rate": 0.0
+    },
+    {
+      "pair": "te+en",
+      "num_pairs": 5,
+      "wer": 0.9942,
+      "cer": 0.9001,
+      "codeswitch_detection_rate": 0.4
+    }
+  ]
+}

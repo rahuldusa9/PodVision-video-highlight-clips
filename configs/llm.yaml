@@ -1,0 +1,30 @@
+# Local LLM Configuration (Ollama - Zero Paid External APIs)
+
+provider: "ollama"
+base_url: "http://127.0.0.1:11434"
+default_model: "qwen2.5:3b-instruct"
+fallback_models:
+  - "qwen2.5:3b"
+  - "qwen2.5:1.5b-instruct"
+  - "deepseek-r1:1.5b"
+  - "llama3.1:latest"
+
+inference:
+  temperature: 0.2
+  num_ctx: 4096
+  timeout_sec: 90
+  window_seconds: 180.0
+  window_stride_seconds: 150.0
+  max_candidates_per_window: 4
+
+categories:
+  - "general"
+  - "funny"
+  - "educational"
+  - "emotional"
+  - "motivational"
+  - "storytelling"
+
+ranking:
+  llm_weight: 0.60
+  ml_weight: 0.40
